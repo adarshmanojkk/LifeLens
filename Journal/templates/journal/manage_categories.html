@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Categories{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Manage Categories</h1>
+
+<div class="row g-4">
+
+    <!-- Existing categories -->
+
+    <div class="col-md-7">
+
+        <div class="card p-4 shadow-sm">
+
+            <h3 class="mb-3">My Categories</h3>
+
+            {% for category in categories %}
+
+                <div class="d-flex justify-content-between
+                            align-items-center py-3">
+
+                    <span>{{ category.Category_name }}</span>
+
+                    <div class="d-flex gap-2">
+
+                        <a href="{% url 'edit_category' category.pk %}"
+                           class="btn btn-primary btn-sm">
+                            Edit
+                        </a>
+                    
+                        <a href="{% url 'delete_category' category.pk %}"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    
+                    </div>
+
+                </div>
+
+                {% if not forloop.last %}
+                    <hr class="my-1">
+                {% endif %}
+
+            {% empty %}
+
+                <p>No categories yet!</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Create category form -->
+
+    <div class="col-md-5">
+
+        <div class="card p-4 shadow-sm">
+
+            <h3 class="mb-3">New Category</h3>
+
+            <form method="POST" class="journal-form">
+
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Create Category
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}New Entry{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+
+    <div class="col-md-9 col-lg-7">
+
+        <div class="card p-4 shadow-sm">
+
+            <h2 class="text-center mb-3">Capture a Memory</h2>
+
+            <p class="text-center text-secondary mb-4">
+                Every moment has a story.
+            </p>
+
+            <form method="POST" 
+                  enctype="multipart/form-data"
+                  class="journal-form">
+
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <div class="d-flex gap-2 justify-content-center mt-4">
+
+                    <button type="submit" class="btn btn-primary px-4">
+                        Save Entry
+                    </button>
+
+                    <a href="{% url 'home' %}"
+                       class="btn btn-outline-secondary px-4">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

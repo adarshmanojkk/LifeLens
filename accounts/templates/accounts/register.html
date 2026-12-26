@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+
+    <div class="col-md-8 col-lg-5">
+
+        <div class="card p-4 shadow-sm">
+
+            <h2 class="text-center mb-3">Welcome to LifeLens</h2>
+
+            <p class="text-center text-secondary mb-4">
+                Create your account and start capturing memories.
+            </p>
+
+            <form method="POST" class="journal-form">
+
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Register
+                </button>
+
+            </form>
+
+            <p class="text-center mt-3">
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

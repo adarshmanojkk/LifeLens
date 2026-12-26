@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}My Journal{% endblock %}
+
+{% block content %}
+
+<div class="category-filter mb-4 p-3">
+
+    <form method="GET" action="{% url 'home' %}">
+
+        {% if selected_category %}
+            <input type="hidden" name="category"
+                   value="{{ selected_category }}">
+        {% endif %}
+
+        <div class="row g-2 mb-3">
+
+            <div class="col-md-7">
+
+                <input type="text"
+                       name="q"
+                       value="{{ query }}"
+                       class="form-control"
+                       placeholder="Search your memories...">
+
+            </div>
+
+            <div class="col-md-3">
+
+                <select name="sort" class="form-select">
+
+                    <option value="newest"
+                        {% if sort == 'newest' %}selected{% endif %}>
+                        Newest first
+                    </option>
+
+                    <option value="oldest"
+                        {% if sort == 'oldest' %}selected{% endif %}>
+                        Oldest first
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Apply
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <small class="text-secondary">Filter by category</small>
+
+    <div class="d-flex flex-wrap gap-2 mt-2">
+
+        <a href="{% url 'home' %}?q={{ query|urlencode }}&amp;sort={{ sort }}"
+           class="category-pill {% if not selected_category %}selected{% endif %}">
+            All
+        </a>
+
+        {% for category in categories %}
+
+            <a href="{% url 'home' %}?category={{ category.pk }}&amp;q={{ query|urlencode }}&amp;sort={{ sort }}"
+               class="category-pill {% if selected_category == category.pk %}selected{% endif %}">
+                {{ category.Category_name }}
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    {% for item in entry %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card journal-card h-100 shadow-sm">
+
+                {% if item.photo %}
+                    <img src="{% url 'view_photo' item.pk %}"
+                         class="journal-photo"
+                         alt="{{ item.title }}">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <span class="category-label">
+                        {{ item.category }}
+                    </span>
+
+                    <h5 class="card-title mt-3">
+                        {{ item.title }}
+                    </h5>
+
+                    <p class="text-secondary">
+                        {{ item.location }} |
+                        {{ item.date|date:"d M Y" }}
+                    </p>
+
+                    <p>
+                        {{ item.description|truncatewords:25 }}
+                    </p>
+
+                    <a href="{% url 'entry_detail' item.pk %}"
+                       class="btn btn-primary">
+                        View Memory
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p class="text-center text-secondary mt-4">
+            No journal entries found.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

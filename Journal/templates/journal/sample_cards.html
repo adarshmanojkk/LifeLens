@@ -1,0 +1,23 @@
+{% load static %}
+
+{% for sample in samples %}
+
+    <div class="card sample-card">
+
+        <img src="{% static sample.photo %}"
+             class="card-img-top"
+             alt="{{ sample.title }}">
+
+        <div class="card-body">
+
+            <small>{{ sample.category }}</small>
+
+            <h5 class="card-title">
+                {{ sample.title }}
+            </h5>
+
+        </div>
+
+    </div>
+
+{% endfor %}

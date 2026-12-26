@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Help & Contact{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+
+    <div class="col-md-9 col-lg-7">
+
+        <h1 class="text-center mb-4">How can we help?</h1>
+
+        <div class="card p-4 shadow-sm mb-4">
+
+            <h4>Getting started</h4>
+
+            <ul>
+                <li>Create an account and log in.</li>
+                <li>Create categories for your memories.</li>
+                <li>Add photos and journal entries.</li>
+            </ul>
+
+            <a href="{% url 'landing' %}#faq">
+                View frequently asked questions
+            </a>
+
+        </div>
+
+        <div class="card p-4 shadow-sm">
+
+            <h2 class="text-center mb-3">Contact Us</h2>
+
+            <form method="POST" class="journal-form">
+
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

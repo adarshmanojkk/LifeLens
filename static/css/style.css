@@ -1,0 +1,271 @@
+:root {
+    --blush: #FAEEF3;
+    --mauve: #E5C7D9;
+    --sage: #DCE9D6;
+    --text: #382C35;
+}
+
+body {
+    background-color: var(--blush);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex-grow: 1;
+}
+
+.navbar.bg-body-tertiary {
+    background-color: var(--mauve) !important;
+}
+
+.navbar-brand,
+.nav-link {
+    color: var(--text);
+}
+
+.card {
+    background-color: white;
+    border-color: var(--mauve);
+    border-radius: 12px;
+}
+
+.btn-primary,
+.btn-dark {
+    --bs-btn-bg: var(--sage);
+    --bs-btn-color: var(--text);
+    --bs-btn-border-color: #9BAF94;
+    --bs-btn-hover-bg: #C4D8BB;
+    --bs-btn-hover-color: var(--text);
+    --bs-btn-hover-border-color: #9BAF94;
+}
+
+a {
+    color: #765267;
+}
+
+.form-control,
+.form-select {
+    border-color: var(--mauve);
+}
+
+.journal-form input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+.journal-form select,
+.journal-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--mauve);
+    border-radius: 8px;
+}
+
+.journal-form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.journal-form .helptext {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.journal-form .errorlist {
+    color: #a52a45;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.card-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 24px;
+}
+
+.btn {
+    font-weight: 500;
+}
+
+.site-footer {
+    background-color: var(--mauve);
+    color: var(--text);
+}
+
+.site-footer a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+
+.gallery-window {
+    overflow: hidden;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+.gallery-track {
+    display: flex;
+    width: max-content;
+    animation: scroll-gallery 35s linear infinite;
+}
+
+.gallery-group {
+    display: flex;
+    gap: 16px;
+    padding-right: 16px;
+}
+
+.sample-card {
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.sample-card img {
+    height: 190px;
+    object-fit: cover;
+}
+
+@keyframes scroll-gallery {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.gallery-track:hover,
+#pause-gallery:checked ~ .gallery-window .gallery-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-track {
+        animation: none;
+    }
+
+    .gallery-window {
+        overflow-x: auto;
+    }
+}
+
+.category-filter {
+    background-color: white;
+    border: 1px solid var(--mauve);
+    border-radius: 12px;
+}
+
+.category-pill {
+    background-color: var(--blush);
+    color: var(--text);
+    padding: 6px 18px;
+    border: 1px solid var(--mauve);
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+.category-pill:hover,
+.category-pill.selected {
+    background-color: var(--sage);
+}
+
+
+.journal-card {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.journal-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.category-label {
+    background-color: var(--mauve);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.journal-description {
+    overflow-wrap: anywhere;
+}
+
+.journal-details {
+    border-top: 1px solid var(--mauve);
+    margin-top: 20px;
+    padding-top: 12px;
+    font-size: 14px;
+}
+
+
+.journal-actions {
+    background-color: white;
+    border-top: 1px solid var(--mauve);
+    display: flex;
+    gap: 10px;
+}
+
+
+.btn-danger {
+    --bs-btn-color: #8F4055;
+    --bs-btn-bg: #F4DFE4;
+    --bs-btn-border-color: #DBB3BE;
+    --bs-btn-hover-color: #783447;
+    --bs-btn-hover-bg: #EBC8D1;
+    --bs-btn-hover-border-color: #DBB3BE;
+    --bs-btn-active-color: #783447;
+    --bs-btn-active-bg: #EBC8D1;
+    --bs-btn-active-border-color: #DBB3BE;
+}
+
+@media (min-width: 992px) {
+
+    .navbar-nav .nav-link {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .navbar-nav .nav-link + .nav-link {
+        border-left: 1px solid #B995AA;
+    }
+
+}
+
+
+.faq-section {
+    max-width: 800px;
+}
+
+.faq-section .accordion {
+    --bs-accordion-bg: white;
+    --bs-accordion-color: var(--text);
+    --bs-accordion-border-color: var(--mauve);
+    --bs-accordion-btn-color: var(--text);
+    --bs-accordion-active-bg: var(--sage);
+    --bs-accordion-active-color: var(--text);
+    --bs-accordion-btn-focus-box-shadow:
+        0 0 0 3px var(--mauve);
+}
+
+.faq-section .accordion-button {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    padding: 18px;
+}
